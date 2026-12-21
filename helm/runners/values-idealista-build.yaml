@@ -58,7 +58,7 @@ template:
         # Only the git and docker clients: the build and the smoke test run in dind.
         resources:
           requests:
-            cpu: 100m
+            cpu: 500m
             memory: 256Mi
             ephemeral-storage: 1Gi
           limits:
@@ -90,7 +90,7 @@ template:
         # build and smoke test passed under 1536Mi on idealista-5950x (2026-10-14).
         resources:
           requests:
-            cpu: 500m
+            cpu: 2000m
             memory: 512Mi
             ephemeral-storage: 1Gi
           limits:
