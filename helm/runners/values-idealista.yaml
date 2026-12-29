@@ -52,9 +52,9 @@ template:
             mountPath: /home/runner/_work
           - name: dind-sock
             mountPath: /var/run
-        # One runner uses the whole CI node (19 allocatable CPUs) when it runs alone; up to three fit in
-        # the node's ~50 GiB Allocatable memory at 13.5 GiB per pod (12 GiB runner + 1.5 GiB dind), and a
-        # fourth queues in Pending until a slot frees.
+        # One runner uses the whole CI node (19 allocatable CPUs) when it runs alone; two fit in the node's
+        # ~45.5 GiB Allocatable memory at 13.5 GiB per pod (12 GiB runner + 1.5 GiB dind) beside SonarQube's
+        # 3 GiB (homelab-hosts#369), and a third queues in Pending until a slot frees.
         # Memory is the real limit: -n 4 ~2.9 GiB, -n 8 ~4.4, -n 16 ~6.7 (idealista ci.yml); -n 19 hit the
         # 8 GiB cgroup limit (19 workers + pytest controller + Runner.Worker + kernel slab/pagetables), so
         # 12 GiB gives ~3.5-4 GiB of headroom. requests = limits so the scheduler queues excess jobs
